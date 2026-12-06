@@ -1,49 +1,47 @@
-<CodeBlock language="yaml" editable>
+
 name: Deploy
 
-
 on:
-push:
-branches:
-- main
+  push:
+    branches:
+      - main
 
 permissions:
-contents: read
-pages: write
-id-token: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
-deploy:
-runs-on: ubuntu-latest
-environment:
-name: github-pages
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
 
-steps:
-- name: Checkout
-uses: actions/checkout@v6
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
 
-- name: Setup Node
-uses: actions/setup-node@v7
-with:
-node-version: 24
-cache: npm
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
 
-- name: Install dependencies
-run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-- name: Build
-run: npm run build
+      - name: Build
+        run: npm run build
 
-- name: Configure Pages
-uses: actions/configure-pages@v5
-with:
-enablement: true
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
-- name: Upload artifact
-uses: actions/upload-pages-artifact@v4
-with:
-path: dist
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
 
-- name: Deploy
-uses: actions/deploy-pages@v4
-</CodeBlock>
+      - name: Deploy
+        uses: actions/deploy-pages@v4
